@@ -49,12 +49,14 @@ Don't substitute metaphor or flourish for a direct statement. Write "a parameter
 
 - Writing style: follow the "No AI Artefacts" section above for all copy.
 - "Visit our website" always means `https://www.trustflight.com`
+- Brand websites: TrustFlight `trustflight.com`, Kenyon `kenyoninternational.com`, Redline `trustredline.com`, Baines Simmons `bainessimmons.com`. Redline's website is always trustredline.com; `trustredline.co.uk` is its email domain only, never shown as a web address.
 - Font: Open Sans throughout — never Arial, Aptos, or Lato.
 - Logos: the horizontal anniversary lockup comes first wherever a brand has one, above all for Kenyon (`kenyon-120-logo-rgb.svg` / `-white.svg`; the standard Kenyon logo only when asked). Brands without one use their default horizontal logo. Never use a stacked logo unless it is asked for by name.
 - Kenyon sidebars: wherever a design has a sidebar or side rail (whitepaper, deck, booklet, etc.) and it is for Kenyon, the logo at the top of the sidebar is the Kenyon globe mark only (`kenyon-globe-white.svg` on dark, `kenyon-globe-rgb.svg` on light). No wordmark, horizontal, anniversary or stacked logo there.
 - Gradients: new graphics never use the dark brand gradient (Midnight to near-black, `#010306` to `#083976`); use solid Midnight or a photo. Keep the gradient in the design system; never delete it.
 - Carousels: a new carousel starts from the tall format (1200x1600), never square, unless square is asked for.
 - Every artifact follows the brand, however basic (notes, a one-pager, a table, a simple page): at minimum Titillium Web headings and Open Sans body text loaded from the design system, and brand colours.
+- No left-strip containers: never use a box, callout, card, quote or highlight with a coloured vertical strip or thick border down its left edge, filled or not. Use a plain filled box with even corners, a heading over the text, or larger type instead.
 - All generated PowerPoint files save to `/Users/alexcraiu/Desktop/Claude Playground/Claude Presentations/`
 - Word docs: always override the original file, never create a versioned copy.
 - Images in presentations must be cropped inside a rounded rectangle with an Azure (`#479FF8`) 1pt outline.
@@ -212,6 +214,11 @@ Key rules:
 - Fonts always load from the design system (`styles.css` / `tokens.css` / `fonts/`), never a template-only copy.
 - Never use `doc-page.js` or any print script that re-renders pages: Chrome then writes Type 3 glyph outlines, the spacing breaks and Acrobat crawls. Check every PDF lists only OpenSans-* and TitilliumWeb-* fonts.
 - The contents page entries are links (`PageNN.dc.html` on pages and the canvas, `#pNN` in the print copy).
+
+### Baines Simmons workbook template
+Delegate workbooks, course workbooks and aide-mémoires. A4 with 3 mm bleed, one artboard per page, fixed page sequence and styles; only the course content changes.  
+**Master canvas:** https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C (the "Example workbook" page is the visual source of truth)  
+**Rules:** `Master Brand System/assets/docs/templates/workbook-baines-simmons/PROCESS.md` (also in the design system); it overrides the canvas's "System spec" page.
 
 ---
 
