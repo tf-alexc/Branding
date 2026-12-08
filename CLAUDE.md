@@ -219,6 +219,8 @@ Key rules:
 Delegate workbooks, course workbooks and aide-mémoires. A4 with 3 mm bleed, one artboard per page, fixed page sequence and styles; only the course content changes.  
 **Master canvas:** https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C (the "Example workbook" page is the visual source of truth)  
 **Rules:** `Master Brand System/assets/docs/templates/workbook-baines-simmons/PROCESS.md` (also in the design system); it overrides the canvas's "System spec" page.
+**Skill:** `skills/baines-simmons-workbook/` (package `skills/baines-simmons-workbook.zip`).  
+**Trigger:** any request to build, make, create, generate, draft or design a Baines Simmons workbook, course or delegate workbook, or aide-mémoire. Use the skill; never the proposal template.
 
 ---
 
