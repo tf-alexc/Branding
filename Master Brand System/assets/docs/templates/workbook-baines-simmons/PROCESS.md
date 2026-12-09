@@ -2,9 +2,9 @@
 
 Use these instructions every time someone asks Claude to create a Baines Simmons workbook (delegate workbook, course workbook or aide-mémoire). Follow the structure, page types and styles exactly. Change only the course content.
 
-**Master reference:** the "Baines Simmons Workbook Page Library" design canvas
-https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C (artifact slug `a73a994e-b7c6-4e78-a508-c0aeb4afd4b1`).
-The "Example workbook" page of that canvas is the visual source of truth. Copy its markup, styles and assets; do not redesign.
+**Master reference:** the 14 template pages, bundled with the baines-simmons-workbook skill in `template/` and kept in the Master Brand System template library at `templates/workbook-baines-simmons/` (shared with the organisation). They are the visual source of truth. Copy their markup, styles and assets; do not redesign. (They were made from the "Example workbook" page of the Baines Simmons Workbook Page Library canvas, which is private to its owner and not needed to build a workbook.)
+
+A Baines Simmons workbook is a printed A4 training booklet. It is never a spreadsheet, Excel workbook or Google Sheet.
 
 **Hard rule: same structure as the template.** Every workbook has exactly the structure of the template's "Example workbook" page: the same page types, in the same order, built from the same page files. Never add a page type, layout, container, column split, heading level or decoration the template does not have, and never drop or reorder elements inside a page. Only the course content (text, table rows, list items, questions, the cover photo) changes. Section 0 says how.
 
@@ -35,7 +35,7 @@ Pages 04 to 10 repeat as a block for each module, in that order. Within a module
 
 Steps:
 1. Create the new Design canvas and install the Master Brand System design system.
-2. Copy the template pages into it, one copy per workbook page, named in reading order (for example `P01-Cover.dc.html`, `P04-M1-Opener.dc.html`, `P05-M1-Concept1.dc.html`). Use `copy_file` from the design system (slug `13e3984c-9350-431b-8a53-d8c66da9cfd4`, `project/templates/workbook-baines-simmons/PageNN.dc.html`, up to six per call), with `support.js` and `assets/cover-photo.jpg`. If the design system copy cannot be reached, copy the master canvas file instead (slug `a73a994e-b7c6-4e78-a508-c0aeb4afd4b1`) and make the step 5 changes.
+2. Copy the template pages into it, one copy per workbook page, named in reading order (for example `P01-Cover.dc.html`, `P04-M1-Opener.dc.html`, `P05-M1-Concept1.dc.html`). Use `copy_file` from the design system (slug `13e3984c-9350-431b-8a53-d8c66da9cfd4`, `project/templates/workbook-baines-simmons/PageNN.dc.html`, up to six per call), with `support.js` and `assets/cover-photo.jpg`. When working from the baines-simmons-workbook skill, publish its bundled `template/` files instead (pages load `./tokens.css`, `./assets/logos/` and `./assets/cover-photo.jpg`).
 3. Point the image paths at the new canvas: the colour footer logo (`baines-logo-rgb.svg`) and the white cover and back cover logo (`baines-logo-white.svg`) from the installed design system, and the cover photo (replace it per course when Baines Simmons imagery is available).
 4. In each copied page, replace only text: titles, paragraphs, list items, table rows, questions, answers, pill labels, footer course name, version and page number. Add or remove repeated items of the same kind (a bullet, a table row, a numbered tile, a question, a "Follow along" row) by duplicating or deleting an existing one with its markup unchanged.
 5. Change no markup. The design system pages already load fonts from the design system, draw the writing lines in `#DCE1E9` and leave out the "Use the tabs on the page edge" bullet. (Only when copying from the master canvas: swap its Google Fonts links for the design system's `styles.css`, set the writing lines to `#DCE1E9`, and delete that bullet.)
@@ -258,7 +258,7 @@ Measurements are from the trim edge.
 
 ## 9. Assets
 
-Copy these from the master canvas (`copy_asset` from slug `a73a994e-b7c6-4e78-a508-c0aeb4afd4b1`) or from the Master Brand System:
+Bundled with the skill in `template/assets/` and in the Master Brand System (`assets/logos/`, `templates/workbook-baines-simmons/assets/`):
 - Baines Simmons logo, colour (footer) and white (cover, back cover).
 - Cover photo: replace per course with Baines Simmons imagery when available.
 

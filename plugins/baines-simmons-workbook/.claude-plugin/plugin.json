@@ -1,0 +1,6 @@
+{
+  "name": "baines-simmons-workbook",
+  "version": "1.0.0",
+  "description": "Builds Baines Simmons delegate and course workbooks (printed A4 training booklets, never spreadsheets) from the fixed Baines Simmons workbook template, bundled in the skill.",
+  "author": { "name": "TrustFlight Branding" }
+}
