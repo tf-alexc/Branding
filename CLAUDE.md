@@ -193,7 +193,7 @@ Key rules:
 ---
 
 ### `social-motion-generator`: animated social posts (Claude Motion)
-Animated versions of the Graphics Generator's posts as Motion films (MP4/GIF export), for all four brands: tradeshow attending/exhibiting posts and holiday posts (Single slide or Multi-slide). `build_film.py` builds every film document from a short JSON spec; layout and timing specs in `reference.md`.  
+Animated versions of the Graphics Generator's posts as Motion films (MP4/GIF export), for all four brands: tradeshow attending/exhibiting posts, holiday posts (Single slide or Multi-slide), and animated carousels made from an article. `build_film.py` builds every post film from a short JSON spec; layout and timing specs in `reference.md`. Carousels follow the "Animated carousel" part of its SKILL.md (seven-slide formula, light theme, frame code in its appendices), kept in the one file because claude.ai now only takes a single .md for a skill update.  
 **Script:** `skills/social-motion-generator/build_film.py`  
 **Package:** `skills/social-motion-generator.zip` (upload to claude.ai, or copy the folder to `~/.claude/skills/`)  
 **Can run in browser:** Yes. Python (Pillow, numpy) and the Motion artifact type; no desktop apps needed.
