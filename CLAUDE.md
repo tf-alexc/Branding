@@ -192,15 +192,6 @@ Key rules:
 
 ---
 
-### `baines-simmons-workbook`: Baines Simmons workbooks
-Delegate workbooks, course workbooks and aide-mémoires as an A4 Design canvas (3 mm bleed, one artboard per page, fixed page sequence and styles; only the course content changes).  
-**Skill:** `skills/baines-simmons-workbook/` (process of record in `reference.md`); package `skills/baines-simmons-workbook.zip`  
-**Master canvas:** https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C (the "Example workbook" page is the visual source of truth)  
-**Trigger:** any request to build, make, create, generate, draft or design a Baines Simmons workbook, course or delegate workbook, or aide-mémoire. Never the proposal template.  
-**Can run in browser:** Yes. Design canvas only; no desktop apps needed.
-
----
-
 ### `social-motion-generator`: animated social posts (Claude Motion)
 Animated versions of the Graphics Generator's posts as Motion films (MP4/GIF export), for all four brands: tradeshow attending/exhibiting posts and holiday posts (Single slide or Multi-slide). `build_film.py` builds every film document from a short JSON spec; layout and timing specs in `reference.md`.  
 **Script:** `skills/social-motion-generator/build_film.py`  
@@ -224,6 +215,15 @@ Key rules:
 - Never use `doc-page.js` or any print script that re-renders pages: Chrome then writes Type 3 glyph outlines, the spacing breaks and Acrobat crawls. Check every PDF lists only OpenSans-* and TitilliumWeb-* fonts.
 - The contents page entries are links (`PageNN.dc.html` on pages and the canvas, `#pNN` in the print copy).
 
+### Baines Simmons workbook template
+Delegate workbooks, course workbooks and aide-mémoires. A4 with 3 mm bleed, one artboard per page, fixed page sequence and styles; only the course content changes.  
+**Template pages:** `templates/workbook-baines-simmons/Page01.dc.html` to `Page14.dc.html` in the design system's template library (local mirror: `Master Brand System/templates/workbook-baines-simmons/`)  
+**Master canvas:** https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C (the "Example workbook" page is the visual source of truth)  
+**Rules:** `Master Brand System/assets/docs/templates/workbook-baines-simmons/PROCESS.md` (also in the design system); it overrides the canvas's "System spec" page.
+**Skill:** `skills/baines-simmons-workbook/` (package `skills/baines-simmons-workbook.zip`).  
+**Trigger:** any request to build, make, create, generate, draft or design a Baines Simmons workbook, course or delegate workbook, or aide-mémoire. Use the skill; never the proposal template.
+**Structure:** exactly the template's "Example workbook" page. Each page is a copy of its template page file (PROCESS.md section 0) with only the text replaced; never rebuild, add, drop or rearrange elements.
+
 ---
 
 ## File Structure
@@ -241,8 +241,7 @@ Claude Playground/
 │   ├── kenyon-certificate-generator/ # Kenyon certificate PDF generator
 │   ├── word-brand/                # Word document branding
 │   ├── asip-webinar-generator/    # ASIP webinar promo graphic generator
-│   ├── social-motion-generator/   # Animated social posts (Motion films)
-│   └── baines-simmons-workbook/   # Baines Simmons workbook skill
+│   └── social-motion-generator/   # Animated social posts (Motion films)
 ├── Master Brand System/           # Local mirror of design-system files (Baines Simmons proposal)
 ├── Illustrator Templates/         # Master .ai files for Illustrator skills
 ├── InDesign/
@@ -274,6 +273,5 @@ Claude Playground/
 | word-brand | No | Yes |
 | asip-webinar-generator | Yes | Yes |
 | social-motion-generator | Yes | Yes |
-| baines-simmons-workbook | Yes | Yes |
 
 Skills marked "No" require desktop apps (Illustrator, InDesign, PowerPoint, Word) running locally via MCP.

@@ -6,6 +6,42 @@ Use these instructions every time someone asks Claude to create a Baines Simmons
 https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C (artifact slug `a73a994e-b7c6-4e78-a508-c0aeb4afd4b1`).
 The "Example workbook" page of that canvas is the visual source of truth. Copy its markup, styles and assets; do not redesign.
 
+**Hard rule: same structure as the template.** Every workbook has exactly the structure of the template's "Example workbook" page: the same page types, in the same order, built from the same page files. Never add a page type, layout, container, column split, heading level or decoration the template does not have, and never drop or reorder elements inside a page. Only the course content (text, table rows, list items, questions, the cover photo) changes. Section 0 says how.
+
+---
+
+## 0. Build method: copy the template pages, never rebuild them
+
+The template pages live in the Master Brand System template library at `templates/workbook-baines-simmons/Page01.dc.html` to `Page14.dc.html` (with `support.js` and `assets/cover-photo.jpg`). They are the master canvas's "Example workbook" pages, already set up for the design system: fonts from `styles.css`, logos from `assets/logos/`, writing lines in `#DCE1E9`. Build every page by copying its template page, then replacing the text. Never write a page from scratch or from the descriptions in this document; sections 4 to 6 describe what the template files already contain, so you can check the result against them.
+
+| Order | Design system page (`templates/workbook-baines-simmons/`) | Master canvas file | Canvas title | Copies in a workbook |
+|---|---|---|---|---|
+| 01 | `Page01.dc.html` | `Main.dc.html` | Cover | 1 |
+| 02 | `Page02.dc.html` | `HowToUse.dc.html` | How to use this workbook | 1 |
+| 03 | `Page03.dc.html` | `Glance.dc.html` | Course at a glance | 1 |
+| 04 | `Page04.dc.html` | `ModuleOpener.dc.html` | Module opener | 1 per module |
+| 05 | `Page05.dc.html` | `KeyConcept.dc.html` | Key concept with notes | 1 per key concept or slide |
+| 06 | `Page06.dc.html` | `Activity.dc.html` | Structured activity | 1 per activity (Facilitated) |
+| 07 | `Page07.dc.html` | `CaseStudy.dc.html` | Case study | 1 per case (Facilitated) |
+| 08 | `Page08.dc.html` | `KnowledgeCheck.dc.html` | Knowledge check | 1 per module (Facilitated) |
+| 09 | `Page09.dc.html` | `QuickRef.dc.html` | Quick reference | 1 per module (Aide-mémoire) |
+| 10 | `Page10.dc.html` | `Summary.dc.html` | Module summary | 1 per module |
+| 11 | `Page11.dc.html` | `ActionPlan.dc.html` | Back-at-work action plan | 1 |
+| 12 | `Page12.dc.html` | `Glossary.dc.html` | Glossary and next steps | 1 |
+| 13 | `Page13.dc.html` | `About.dc.html` | Copyright and currency (About this workbook) | 1 |
+| 14 | `Page14.dc.html` | `BackCover.dc.html` | Back cover | 1 |
+
+Pages 04 to 10 repeat as a block for each module, in that order. Within a module, a page type that the mode leaves out is skipped; nothing else moves.
+
+Steps:
+1. Create the new Design canvas and install the Master Brand System design system.
+2. Copy the template pages into it, one copy per workbook page, named in reading order (for example `P01-Cover.dc.html`, `P04-M1-Opener.dc.html`, `P05-M1-Concept1.dc.html`). Use `copy_file` from the design system (slug `13e3984c-9350-431b-8a53-d8c66da9cfd4`, `project/templates/workbook-baines-simmons/PageNN.dc.html`, up to six per call), with `support.js` and `assets/cover-photo.jpg`. If the design system copy cannot be reached, copy the master canvas file instead (slug `a73a994e-b7c6-4e78-a508-c0aeb4afd4b1`) and make the step 5 changes.
+3. Point the image paths at the new canvas: the colour footer logo (`baines-logo-rgb.svg`) and the white cover and back cover logo (`baines-logo-white.svg`) from the installed design system, and the cover photo (replace it per course when Baines Simmons imagery is available).
+4. In each copied page, replace only text: titles, paragraphs, list items, table rows, questions, answers, pill labels, footer course name, version and page number. Add or remove repeated items of the same kind (a bullet, a table row, a numbered tile, a question, a "Follow along" row) by duplicating or deleting an existing one with its markup unchanged.
+5. Change no markup. The design system pages already load fonts from the design system, draw the writing lines in `#DCE1E9` and leave out the "Use the tabs on the page edge" bullet. (Only when copying from the master canvas: swap its Google Fonts links for the design system's `styles.css`, set the writing lines to `#DCE1E9`, and delete that bullet.)
+6. Place the artboards on a canvas page called "Workbook" in reading order, five per row: x = 0, 898, 1796, 2694, 3592 and rows 1347 px apart, each 818 × 1147.
+7. Compare each finished page with its template page side by side before sharing. Anything that differs other than the content is a fault: put it back.
+
 ---
 
 ## 1. Output format
@@ -15,7 +51,7 @@ The "Example workbook" page of that canvas is the visual source of truth. Copy i
   - Each artboard frame is **818 × 1147 px**.
   - The page root is an 818 × 1147 bleed box; inside it sits the 794 × 1123 trim page at `left: 12px; top: 12px`.
   - Full-bleed elements (cover photo and gradient, module opener band, back cover background) extend 12 px past the trim with negative offsets. Everything else stays inside the trim.
-- Canvas pages: put the workbook artboards on a page called "Workbook", in reading order, 5 per row, 80 px apart, 200 px between rows.
+- Canvas pages: put the workbook artboards on a page called "Workbook", in reading order, five per row, 80 px apart, 200 px between rows (section 0, step 6).
 - **Print:** export PDF from the canvas (All artboards). The export is RGB with bleed but no crop marks. Tell the user to:
   - give the printer A4 as the trim size;
   - convert to CMYK in Acrobat (Print Production > Convert Colors) or InDesign, using the brand CMYK values (Midnight 100/65/0/70, Sapphire 100/65/0/5, Electric 60/0/3/0, Mist 10/5/0/0).
@@ -140,25 +176,28 @@ Measurements are from the trim edge.
 - Midnight band across the top 430 px of the trim, running into the bleed.
 - In the band: the dark split module pill, the module number (Titillium Light 96 px, Electric) and the module title (H1, Titillium Light 44 px, white).
 - Below the band, from 470 px:
-  - Two columns: "In this module you will be able to:" (bullets ending with **(LOn)**) and the Sapphire key question panel.
+  - Two columns: "In this module you will be able to:" (`flex 1.1`, bullets ending with **(LOn)**) and the Sapphire key question panel (`flex 1`).
   - "Follow along", with the line "These match the slide titles your trainer will use." Then a list of slide titles with page references ("p.5"), each row with a 1 px Mist bottom rule.
 
 **Key concept** (split module pill)
-- Two columns.
-- Left: the slide title as H2, then content (text, numbered tiles or a simple diagram), then the key point grey panel, then a source line.
+- H2 slide title across the full width under the pill, then two columns (`flex 1.75` and `flex 1`, 22 px gap).
+- Left: content (text, numbered tiles or a simple diagram), then the key point grey panel (bold lead sentence, then the explanation), then a source line.
 - Right: notes box with Notes callout and writing lines that fill the column.
 
 **Structured activity** (split module pill)
+- H2 "Activity: [name]".
 - Grey panel with Activity callout and grouping and time (e.g. "Small groups · 15 minutes").
 - **Task:** text.
 - A write-in table in proposal style with column rules.
 - "Debrief: what did other groups find?" with writing lines.
 
 **Case study** (split module pill)
+- H2 "Case study: [name]".
 - Case study callout with grouping and time, the illustrative or real case flag, and the scenario.
 - Two to four numbered H3 questions, each with writing lines.
 
 **Knowledge check** (split module pill)
+- H2 "Knowledge check".
 - Knowledge check callout with time, and the instruction to answer from memory and then check the module summary.
 - Three to six numbered questions: multiple choice with checkboxes, true or false, or writing lines.
 
@@ -167,12 +206,14 @@ Measurements are from the trim edge.
 - A proposal-style table, e.g. Factor / Warning sign / Safety net.
 
 **Module summary** (split module pill)
+- H2 "Module N summary".
 - "Key points" bullets.
 - "How confident are you?" ratings 1 to 4.
 - "Three things I want to remember" with writing lines.
 - Grey panel with the knowledge check answers.
 
 **Back-at-work action plan** (split pill on the final module, e.g. "Module 4 · Action planning")
+- H2 "Back at work: my action plan".
 - Back at work callout with an intro line.
 - A write-in actions table: What I will do / By when / Who can help / How I will know it worked.
 - Two items side by side:
@@ -180,10 +221,10 @@ Measurements are from the trim edge.
   - a grey panel with a QR code placeholder and "Scan for course videos and further reading."
 
 **Glossary and next steps** (pill: Reference)
-- Glossary table: Term / Meaning.
+- H2 "Glossary", then the table: Term / Meaning, then the note line on acronyms.
 - "Next steps": "Keep developing" and "Talk to a learning advisor" (+44 (0)1276 855412, training@bainessimmons.com).
 
-**About this workbook** (no pill)
+**About this workbook** (canvas title "Copyright and currency"; no pill, H2 "About this workbook")
 - "Content currency", "Copyright" (© Baines Simmons Limited [year] ... Requests to: hello@bainessimmons.com), "Disclaimer", and a version history table (Version / Date / Change).
 
 **Back cover**
