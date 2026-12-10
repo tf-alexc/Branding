@@ -2,9 +2,19 @@
 
 Use these instructions every time someone asks Claude to create a Baines Simmons workbook (delegate workbook, course workbook or aide-mémoire). Follow the structure, page types and styles exactly. Change only the course content.
 
-**Master reference:** the 14 template pages, bundled with the baines-simmons-workbook skill in `template/` and kept in the Master Brand System template library at `templates/workbook-baines-simmons/` (shared with the organisation). They are the visual source of truth. Copy their markup, styles and assets; do not redesign. (They were made from the "Example workbook" page of the Baines Simmons Workbook Page Library canvas, which is private to its owner and not needed to build a workbook.)
+**Master reference:** the 14 template pages, bundled with the baines-simmons-workbook skill in `template/` and kept in the Master Brand System template library at `templates/workbook-baines-simmons/` (shared with the organisation). They are the visual source of truth. Copy their markup, styles and assets; do not redesign. (They were made from the "Example workbook" page of the [Baines Simmons Workbook Page Library](https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C) canvas, which is private to its owner and not needed to build a workbook. Checked on 10 December 2026: all 14 design system pages match the canvas pages apart from the design system changes in section 0, step 5. When the canvas changes, copy its pages here again with those changes, and update the baines-simmons-workbook skill's `template/` pages to match.)
 
 A Baines Simmons workbook is a printed A4 training booklet. It is never a spreadsheet, Excel workbook or Google Sheet.
+
+**Companion presentation:** the [Baines Simmons Training Slide Template](https://claude.ai/artifact/SHDDkzfHk9VdKeJmHy4EEZ) (the Baines Simmons Course Programme template). Its slides are `templates/course-programme-baines-simmons/` in the Master Brand System and its instructions are `assets/docs/templates/course-programme-baines-simmons/PROCESS.md`.
+
+**Build order: slides first, then the workbook.** Write the course presentation first, then build the workbook from the agreed deck. The learning outcomes, module names and slide titles are written once, on the slides, where the outcomes have to fit a two-line bullet, and the workbook copies them word for word. Building the workbook first produces outcomes too long for the slides, which then have to be shortened, so the two documents no longer match.
+
+- Copy the learning outcomes from the deck's learning outcomes slide, in the same order, as LO1, LO2 and so on. Never reword, lengthen, merge or split them in the workbook.
+- Copy the module names from the deck's programme slide and module dividers.
+- Copy the slide titles, in order, into each module opener's "Follow along" list, and use them as key concept headings.
+- Any later change to an outcome, module name or slide title is made on the slides first, then copied here.
+- If no deck exists yet, build it first with the course template. If someone asks for the workbook alone, draft the outcomes to the slide limit (one assessable verb, two lines of a slide bullet at most, about 10 words) and say in your reply that the deck should be built and agreed first.
 
 **Hard rule: same structure as the template.** Every workbook has exactly the structure of the template's "Example workbook" page: the same page types, in the same order, built from the same page files. Never add a page type, layout, container, column split, heading level or decoration the template does not have, and never drop or reorder elements inside a page. Only the course content (text, table rows, list items, questions, the cover photo) changes. Section 0 says how.
 
@@ -59,13 +69,13 @@ Steps:
 
 ## 2. Before building: inputs to collect
 
-Ask for, or take from the brief or storyboard:
+Take items 4 and 5 from the agreed course presentation (see "Build order" above). Ask for the rest, or take it from the brief or storyboard:
 
 1. Course name, course code, version, content-currency statement (regulation version, month and year).
 2. Mode: **Facilitated** (all page types) or **Aide-mémoire** (openers, key concepts, quick reference, summaries, action plan only). Modes can be mixed per module.
 3. Course length, to set the page budget (section 6).
-4. Learning outcomes (LO1, LO2, ...), written as "By the end of this course, you will be able to:" plus assessable verbs.
-5. Modules: number, title, module outcomes with LO references, key question, slide titles in order.
+4. Learning outcomes (LO1, LO2, ...), copied word for word from the presentation's learning outcomes slide, under "By the end of this course, you will be able to:".
+5. Modules: number and title (from the presentation's programme slide and module dividers), module outcomes with LO references, key question, and the slide titles in order, copied word for word from the presentation.
 6. Per module: key concepts, activities, case studies, knowledge check questions and answers, quick reference content, key points.
 7. Cover photo (Baines Simmons imagery only; documentary, real people in a maintenance or training context).
 

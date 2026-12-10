@@ -5,7 +5,8 @@ The fixed slide template for every Baines Simmons training course presentation. 
 - **Template files (what every build copies):** `templates/course-programme-baines-simmons/` in the Master Brand System: `deck.css`, `deck.json` (the 15-slide order and sections) and `slides/<id>.html`. Their pictures and logos are assets of the design system.
 - **Reference deck (to view the template):** [Baines Simmons Training Slide Template](https://claude.ai/artifact/SHDDkzfHk9VdKeJmHy4EEZ). The design system files are copied from it. When it changes, copy its files into the design system again.
 - **Design source:** [Baines Simmons Course Design Standard](https://claude.ai/artifact/XbrEG254axeHHRg8S3pKFL) by Simab Raja-Ahmad, pages 04 (writing), 05 (training slides), 06 (type), 07 (accessibility), 08 and 09 (example slides) and 11 (icons). Its 1280px pages are scaled 1.5x to the 1920px slides. Where this file and the standard differ on layout, the standard wins. Brand guidelines still apply to colour, so the standard's Royal Blue #173FC2 is Sapphire #1E5BB5 here.
-- **Companion print piece:** Baines Simmons Workbook template, A4, built from the same brand rules.
+- **Companion workbook:** the [Baines Simmons Workbook](https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C) template, A4, built from the same brand rules. Its pages are `templates/workbook-baines-simmons/` in the Master Brand System and its instructions are `assets/docs/templates/workbook-baines-simmons/PROCESS.md`.
+- **Build order: slides first, then the workbook.** The course presentation is written first and the workbook is built from it, so the learning outcomes, module names and slide titles are written once, to fit the slides, and the workbook copies them. See "Build order" below.
 
 ## What changed in this update (10 December 2026)
 
@@ -21,6 +22,7 @@ The fixed slide template for every Baines Simmons training course presentation. 
 10. **SMARRT MAP slide (content-image)** carries all four of the standard's bullets, two lines each at most, with tighter spacing on that slide only.
 11. **Photo crops adjusted** on the learning outcomes and case study slides so that one logo reads clearly over the photo.
 12. **Statement text moved down 110px** on its panel (text block from y 410).
+13. **Slides first, then the workbook.** The learning outcomes are now written on the slides, within the slide's bullet limit, and the workbook copies them word for word. Previously the slides copied them from the workbook. When the workbook was written first, its outcomes were too long for the slide, so the slides had to be retro-fitted with shorter wording and the two documents no longer matched.
 
 ## When to use it
 
@@ -44,7 +46,7 @@ That one line is enough. Do not ask about theme, density, colours or layout: tho
 7. **Titles on white slides sit on a 2 pt (4px) Sapphire line** the width of the text area. Dark slides have no title line.
 8. **Pills are all Sapphire:** outlined Sapphire on white slides, solid Sapphire with white text on dark slides (a Sapphire outline is unreadable on Midnight). Three words at most. The programme and learning outcomes slides have no pill.
 9. **Bullet markers are Sapphire.**
-10. **Learning outcomes are copied word for word from the course workbook,** in the same order. Never reword, shorten, merge or split them, even to fit a line: split the slide instead. If no workbook is given, draft them and say in your reply that they must be checked against the workbook.
+10. **Learning outcomes are written on the slides first.** Each outcome is one bullet of two lines at most (about 10 words, 70 characters), starting with an assessable verb, so it fits the outcomes slide without shortening. The workbook then copies them word for word, in the same order. Never reword, shorten, merge or split an outcome on one document only: the slides and the workbook always carry the same wording. If an existing workbook's outcome is too long for the slide, do not cut it on the slide alone: flag it, agree a shorter wording with the course author, and update the workbook to match.
 11. **No facilitator instructions on slides.** Slides show what delegates see and discuss. Instructions for what delegates should do after a slide (for example "circle the articles that affect your role" or "write one action on page 14") go in the speaker notes and in the separate facilitator guide or lesson plan, never on the slide. A prompt holds a discussion question or a bare workbook page reference ("Workbook page 14") only.
 12. **No grey text anywhere.** Text is Graphite or Midnight on white, and solid white on dark. Never white at reduced opacity.
 13. **Writing rules (standard, page 04):** one to nine in words, 10 and above in figures; acronyms spelt out on first use in each module; bullets start with a capital and take no full stop; dates as 23 November 2026; 24-hour clock.
@@ -70,10 +72,10 @@ That one line is enough. Do not ask about theme, density, colours or layout: tho
    - consultant name
    - delivery date
    - module list (start times go in the workbook and facilitator guide, not the slides)
-   - learning outcomes, exactly as written in the workbook
+   - learning outcomes (written to the slide limit in hard rule 10)
 
    If the user gives only a topic, or is not there to answer, draft the content from the topic and leave the bracketed placeholders, for example `[Consultant name]`. Never invent a real person, regulation reference or statistic.
-4. **Workbook alignment:** when a workbook exists, take the learning outcomes, module names and workbook page numbers from it word for word. Never paraphrase workbook wording on a slide.
+4. **Workbook alignment:** the presentation is the source for the workbook, not the other way round. Once the deck is agreed, build the workbook from it with the Baines Simmons Workbook template, which copies the deck's learning outcomes, module names and slide titles word for word. Workbook page numbers on the slides ("Workbook page 8") are placeholders until the workbook exists; fill them in once it is built. If a workbook already exists, follow hard rule 10 rather than shortening its wording on the slides.
 5. **Order:**
    - cover
    - programme
@@ -86,6 +88,17 @@ That one line is enough. Do not ask about theme, density, colours or layout: tho
    - end
 6. **Logo check:** on every slide with a photo behind the top right corner, check which logo reads (see "Logo" below). If you change a photo, check again.
 7. **Notes and placeholders:** every slide keeps its speaker notes (`<aside>`), updated for the new content. Delivery instructions (timings, what delegates do on which workbook page, grouping) go in the notes, ready to lift into the facilitator guide. Run the accessibility checks at the end of this file before handing the deck over.
+
+## Build order: slides first, then the workbook
+
+1. **Write the presentation first** with this template. The learning outcomes, module names and slide titles are written here, to fit the slide limits.
+2. **Agree the deck** with the course author and subject matter expert.
+3. **Build the workbook from the agreed deck** with the [Baines Simmons Workbook](https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C) template (instructions: `assets/docs/templates/workbook-baines-simmons/PROCESS.md`). The workbook copies, word for word:
+   - the learning outcomes, as LO1, LO2 and so on, in the deck's order;
+   - the module names, from the programme slide and module dividers;
+   - the slide titles, which the workbook's module openers list under "Follow along" and its key concept pages use as headings.
+4. **Fill in the workbook page numbers** on the slides' prompts ("Workbook page 8") once the workbook is laid out.
+5. **Any later change to an outcome, module name or slide title** is made on the slides first, then copied to the workbook, so the two never drift apart.
 
 ## Canvas and spacing
 
@@ -166,7 +179,7 @@ Electric is never used on white. Signal colours are never used on dark slides or
 |---|---|---|---|
 | 1 | `cover` | Midnight; photo in the right 40% behind an angled cut with a Sapphire line; white Baines Simmons logo top left; title; meta line | "Human factors for engineers" / "TXXX · Consultant name · DD Month YYYY". The title never crosses the cut. |
 | 2 | `programme` | Title "Course programme" only, no pill. Up to 6 arrow bars, one per module, "Module N: Name" in Open Sans Semibold 44px white; each bar 120px longer than the one above, the last spanning the full 1728px content width | "Module 1: Foundations", "Module 2: Error management", "Module 3: Case studies", "Q&A and course summary". One line per module name, about 40 characters. No start times. One day per slide for longer courses. |
-| 3 | `outcomes` | 60/40, no pill: title, lead-in and outcomes left, photo right behind the chevron cut; white logo | "By the end of this course, you will be able to:" then "Identify the dirty dozen", "Apply the MEDA process", "Assess error-provoking conditions". In a real course, the outcomes come word for word from the workbook. |
+| 3 | `outcomes` | 60/40, no pill: title, lead-in and outcomes left, photo right behind the chevron cut; white logo | "By the end of this course, you will be able to:" then "Identify the dirty dozen", "Apply the MEDA process", "Assess error-provoking conditions". Up to four outcomes of two lines each; more continue on a second outcomes slide. These are the master wording that the workbook copies. |
 | 4 | `section` | Midnight; Sapphire angled panel on the right; solid Sapphire "MODULE N" pill; section title in Light; white logo top right on the panel | One per module. |
 | 5 | `bullets` | Pill, title, lead-in, up to 4 bullets, course icon and prompt | "Error-provoking conditions": "Fatigue at the end of a shift", "Time pressure on the turnaround", "Unclear or missing task cards". One bold phrase per bullet at most. |
 | 6 | `content-image` | Bullets layout in the 60/40 split with a photo; Midnight logo | The standard's page 08 example (SMARRT MAP at a glance) word for word: all four bullets, two lines each at most. On this layout only, the column gap is 20px and bullet spacing 16px so the four bullets fit. |

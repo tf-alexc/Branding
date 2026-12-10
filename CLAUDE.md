@@ -223,6 +223,7 @@ Delegate workbooks, course workbooks and aide-mémoires. A4 with 3 mm bleed, one
 **Skill:** `skills/baines-simmons-workbook/` (package `skills/baines-simmons-workbook.zip`).  
 **Trigger:** any request to build, make, create, generate, draft or design a Baines Simmons workbook, course or delegate workbook, or aide-mémoire. Use the skill; never the proposal template.
 **Structure:** exactly the template's "Example workbook" page. Each page is a copy of its template page file (PROCESS.md section 0) with only the text replaced; never rebuild, add, drop or rearrange elements.
+**Build order:** built after the course presentation (Course Programme template below). It copies the deck's learning outcomes (as LO1, LO2...), module names and slide titles word for word. Later changes go on the slides first, then into the workbook. When the canvas changes, copy its pages into the design system again and update the skill's `template/` pages to match.
 
 ### Baines Simmons Course Programme template
 Training course presentations: a Slides artifact, 1920 x 1080, with 15 locked layouts and locked type, sizes and colours. No sidebar and no footer: the Baines Simmons logo sits top right, Midnight or white to suit what is behind it. Built to Simab Raja-Ahmad's Baines Simmons Course Design Standard (https://claude.ai/artifact/XbrEG254axeHHRg8S3pKFL) and the European Accessibility Act (EN 301 549, WCAG 2.1 AA).  
@@ -230,7 +231,7 @@ Training course presentations: a Slides artifact, 1920 x 1080, with 15 locked la
 **Reference deck (to view):** https://claude.ai/artifact/SHDDkzfHk9VdKeJmHy4EEZ. When it changes, copy its files into the design system again.  
 **Rules:** `Master Brand System/assets/docs/templates/course-programme-baines-simmons/PROCESS.md` (also in the design system, with a Template routing row)  
 **Trigger:** any request for a Baines Simmons course or training presentation, training deck, course slides, delegate presentation or trainer deck. Use it without asking about format, theme or layout. A Baines Simmons brand or sales deck still uses the Baines Simmons Deck.  
-**Companion print piece:** the Baines Simmons workbook template.
+**Build order:** slides first, then the workbook. Learning outcomes are written on the slides: one bullet each, two lines at most (about 10 words), an assessable verb, up to four per slide. The workbook (template above) is built from the agreed deck and copies them word for word. An existing workbook outcome too long for a slide is flagged and reworded with the course author, never cut on the slide alone.
 
 ---
 
