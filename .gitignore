@@ -16,3 +16,8 @@ __pycache__/
 *.tmp
 *.bak
 ~$*
+
+# ElevenLabs renders (audio and video kept locally, scripts and timing data tracked)
+ElevenLabs Output/**/*.mp4
+ElevenLabs Output/**/*.wav
+ElevenLabs Output/**/*.mp3
