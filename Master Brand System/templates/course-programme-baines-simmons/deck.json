@@ -1,0 +1,22 @@
+{
+ "v": 5,
+ "createdOnFiles": {"v": 1, "at": "2026-12-08T16:42:00Z"},
+ "lists": "css",
+ "format": {"v": 1, "shared": ["project/deck.css"]},
+ "title": "Baines Simmons Training Slide Template",
+ "cover": "cover",
+ "order": ["cover", "programme", "outcomes", "section", "bullets", "content-image", "diagram", "status", "activity", "case-study", "statement", "summary", "questions", "feedback", "copyright"],
+ "sections": {
+  "s1": {"description": "Opening: title slide, course programme and learning outcomes.", "start": "cover"},
+  "s2": {"description": "Module layouts: section divider, bullets, content with image, diagram and status slides.", "start": "section"},
+  "s3": {"description": "Learning activities: activity and case study.", "start": "activity"},
+  "s4": {"description": "Closing: statement, summary, questions, feedback and copyright.", "start": "statement"}
+ },
+ "faces": {
+  "titillium-web": {"family": "Titillium Web", "href": "https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap"},
+  "open-sans": {"family": "Open Sans", "href": "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"}
+ },
+ "designSystems": [
+  {"title": "Master Brand System", "namespace": "master-brand-system", "artifact": "https://claude.ai/artifact/3TSvubnBz4WCsS1xD7o3b9", "version": "1796202674-e83b", "copiedAt": "2026-12-08T16:42:00Z"}
+ ]
+}
