@@ -37,6 +37,9 @@ Blue gradient range: #1E5BB5 to #03D4FF
 **DO:** Use on white backgrounds (dark Midnight version) or on Midnight backgrounds (white version)
 **DON'T:** Use the logo against bright backgrounds unless it's a brand product palette. Never change the logo colour unless it's Midnight or white. Do not recreate.
 
+### No left-strip containers (hard rule)
+- Never use a box, callout, card, quote or highlight with a coloured vertical strip or thick border down its left edge, filled or not. Use a plain filled box with even corners, a heading over the text, or larger type instead.
+
 ### Anniversary logos first (hard rule)
 - Use the horizontal anniversary lockup wherever a brand has one. Kenyon always uses the 120th anniversary horizontal logo (`kenyon-120-logo-rgb.svg` on light, `kenyon-120-logo-white.svg` on dark); the standard Kenyon logo only when asked for.
 - TrustFlight, Redline and Baines Simmons have no horizontal anniversary lockup: use their default horizontal logo.
