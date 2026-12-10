@@ -224,6 +224,13 @@ Delegate workbooks, course workbooks and aide-mémoires. A4 with 3 mm bleed, one
 **Trigger:** any request to build, make, create, generate, draft or design a Baines Simmons workbook, course or delegate workbook, or aide-mémoire. Use the skill; never the proposal template.
 **Structure:** exactly the template's "Example workbook" page. Each page is a copy of its template page file (PROCESS.md section 0) with only the text replaced; never rebuild, add, drop or rearrange elements.
 
+### Baines Simmons Course Programme template
+Training course presentations: a Slides artifact, 1920 x 1080, with 20 locked layouts, locked type, sizes and colours, and the course title in the sidebar of every white slide. Built to the Course Design Standard and the European Accessibility Act (EN 301 549, WCAG 2.1 AA).  
+**Reference deck:** https://claude.ai/artifact/SHDDkzfHk9VdKeJmHy4EEZ (copy its `project/deck.css` and `project/slides/<id>.html` files; copy pictures and logos with copy_asset)  
+**Rules:** `Master Brand System/assets/docs/templates/course-programme-baines-simmons/PROCESS.md` (also in the design system, with a Template routing row)  
+**Trigger:** any request for a Baines Simmons course or training presentation, training deck, course slides, delegate presentation or trainer deck. Use it without asking about format, theme or layout. A Baines Simmons brand or sales deck still uses the Baines Simmons Deck.  
+**Companion print piece:** the Baines Simmons workbook template.
+
 ---
 
 ## File Structure
