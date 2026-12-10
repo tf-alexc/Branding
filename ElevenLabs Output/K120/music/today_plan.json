@@ -1,0 +1,10 @@
+{
+ "positive_global_styles": ["warm cinematic string orchestra", "cello, viola and violins", "reflective, reassuring, dignified", "slow tempo, 66 bpm", "D major", "intimate chamber recording", "soft dynamics suited to sit under narration"],
+ "negative_global_styles": ["drums", "percussion", "vocals", "choir", "synth", "electronic", "piano", "brass", "epic trailer", "sad minor key"],
+ "sections": [
+  {"section_name": "Intro", "positive_local_styles": ["solo cello melody over a soft sustained string pad", "gentle and hopeful"], "negative_local_styles": ["loud"], "duration_ms": 15000, "lines": []},
+  {"section_name": "In trust", "positive_local_styles": ["full warm string section", "gentle pizzicato pulse in the low strings", "steady and caring"], "negative_local_styles": ["busy"], "duration_ms": 34000, "lines": []},
+  {"section_name": "Protection", "positive_local_styles": ["focused and calm", "slightly more forward motion", "violins carry a quiet rising line"], "negative_local_styles": ["tense", "dark"], "duration_ms": 16000, "lines": []},
+  {"section_name": "Next chapter", "positive_local_styles": ["the music lifts and rises up into a higher, brighter register", "warm swell resolving on a major chord", "long hall reverb tail fading to silence"], "negative_local_styles": ["abrupt ending"], "duration_ms": 10800, "lines": []}
+ ]
+}

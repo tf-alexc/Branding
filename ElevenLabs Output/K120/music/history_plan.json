@@ -1,0 +1,134 @@
+{
+ "positive_global_styles": [
+  "warm cinematic string orchestra",
+  "cello, viola and violins",
+  "reflective, reassuring, dignified",
+  "slow tempo, 66 bpm",
+  "D major",
+  "intimate chamber recording",
+  "soft dynamics suited to sit under narration"
+ ],
+ "negative_global_styles": [
+  "drums",
+  "percussion",
+  "vocals",
+  "choir",
+  "synth",
+  "electronic",
+  "piano",
+  "brass",
+  "epic trailer"
+ ],
+ "sections": [
+  {
+   "section_name": "Opening",
+   "positive_local_styles": [
+    "solo cello melody over a soft sustained string pad",
+    "gentle, respectful and warm"
+   ],
+   "negative_local_styles": [
+    "loud"
+   ],
+   "duration_ms": 21000,
+   "lines": []
+  },
+  {
+   "section_name": "Beginnings in London",
+   "positive_local_styles": [
+    "warm string quartet texture",
+    "nostalgic, early twentieth century feel",
+    "unhurried"
+   ],
+   "negative_local_styles": [
+    "busy"
+   ],
+   "duration_ms": 39000,
+   "lines": []
+  },
+  {
+   "section_name": "Into the skies",
+   "positive_local_styles": [
+    "full warm string section",
+    "gentle forward motion in the low strings",
+    "quietly hopeful violins"
+   ],
+   "negative_local_styles": [
+    "heroic"
+   ],
+   "duration_ms": 51000,
+   "lines": []
+  },
+  {
+   "section_name": "Lockerbie",
+   "positive_local_styles": [
+    "almost silent, very quiet",
+    "a single held low string note with soft high violin harmonics",
+    "solemn, still and respectful",
+    "relative minor"
+   ],
+   "negative_local_styles": [
+    "melody",
+    "full orchestra",
+    "loud",
+    "pulse"
+   ],
+   "duration_ms": 15000,
+   "lines": []
+  },
+  {
+   "section_name": "A worldwide service",
+   "positive_local_styles": [
+    "warm and broadening",
+    "steady pulse in cellos and basses",
+    "compassionate, returning to D major"
+   ],
+   "negative_local_styles": [
+    "tense"
+   ],
+   "duration_ms": 81000,
+   "lines": []
+  },
+  {
+   "section_name": "Today",
+   "positive_local_styles": [
+    "slowly building",
+    "fuller strings, violins rising",
+    "warm and confident"
+   ],
+   "negative_local_styles": [
+    "loud climax"
+   ],
+   "duration_ms": 38000,
+   "lines": []
+  },
+  {
+   "section_name": "Rise",
+   "positive_local_styles": [
+    "crescendo, strings climbing upward in pitch",
+    "anticipation building",
+    "violins ascend into a higher register"
+   ],
+   "negative_local_styles": [
+    "fade out"
+   ],
+   "duration_ms": 7000,
+   "lines": []
+  },
+  {
+   "section_name": "Next chapter",
+   "positive_local_styles": [
+    "warm full string swell, the loudest and brightest moment of the piece",
+    "high violins holding a sustained major chord for eight seconds",
+    "then the chord rings out into a hall reverb tail over the final four seconds"
+   ],
+   "negative_local_styles": [
+    "early fade out",
+    "silence",
+    "abrupt ending",
+    "drums"
+   ],
+   "duration_ms": 12000,
+   "lines": []
+  }
+ ]
+}

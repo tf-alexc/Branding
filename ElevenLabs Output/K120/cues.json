@@ -1,0 +1,61 @@
+{
+  "history": {
+    "duck": 0.17,
+    "video": "/Users/alexcraiu/Desktop/K120 - History - WIP 1.6.mp4",
+    "cues": [
+      [7.2, "For a hundred and twenty years, on the worst days of people's lives, Kenyon has been there."],
+      [14.8, "This is a story about the families, the colleagues and the communities we have stood beside."],
+      [21.0, "And it begins in London."],
+      [25.1, "In eighteen eighty, James Harold Kenyon opened a small family firm at one-oh-seven Edgware Road."],
+      [40.3, "On the first of July, nineteen-oh-six, a boat train derailed at Salisbury."],
+      [46.3, "His sons, Harold and Herbert, were sent to help the coroner and the chief constable care for those who had died, and bring them home."],
+      [55.0, "It was our first response."],
+      [56.6, "It would not be our last."],
+      [60.8, "As the first airlines took to the skies, Kenyon went with them."],
+      [65.8, "Before nineteen-forty, we supported sixteen air accidents, from the earliest airliners to the R one-oh-one airship."],
+      [76.2, "During the Second World War, we carried out more than a hundred repatriation missions, most of them for the Air Transport Auxiliary."],
+      [86.7, "In the jet age, air travel grew, and so did our work: more than fifty responses in three decades, across Europe, Africa, the Middle East and Asia."],
+      [101.1, "In the nineteen-eighties, our work reached beyond aviation: to Zeebrugge, King's Cross, Piper Alpha and Clapham Junction."],
+      [111.9, "And in December nineteen eighty-eight, to Lockerbie."],
+      [116.1, "Lockerbie became a defining moment."],
+      [119.5, "It shaped the structured, compassionate procedures we still follow today."],
+      [126.1, "In nineteen ninety-six, Kenyon moved its world headquarters from London to Houston, and became a truly international company."],
+      [137.2, "In the Balkans, we spent nine months helping the International Commission on Missing Persons build the programmes to identify more than twenty thousand people lost in the war."],
+      [149.8, "After the eleventh of September, two thousand and one, we supported families in New York, and recovery work in Pennsylvania."],
+      [160.1, "Then came disasters on a national scale: the Indian Ocean tsunami, Hurricane Katrina, and the earthquake in Haiti."],
+      [169.4, "Each time, our teams stayed for as long as they were needed."],
+      [175.1, "Over time, our work grew from recovery to the whole response: international call centres, family assistance centres, crisis communications, mental health support, and the careful return of personal belongings."],
+      [191.4, "From Grenfell Tower to the temporary mortuaries of the pandemic, and the families leaving Ukraine, the principle has stayed the same."],
+      [200.5, "Dignity, care and accuracy, for every person."],
+      [207.4, "Today, more than two thousand eight hundred trained responders stand ready around the world, with more than seven hundred incidents in a hundred and seventy countries behind them."],
+      [220.0, "Which brings us to today."],
+      [225.6, "Today, you will see the work for yourselves: how families are received, how the first words are chosen, how belongings find their way home."],
+      [240.2, "And this afternoon, what comes next."],
+      [245.3, "A hundred and twenty years of being there when it matters most.", {"model": "eleven_v3", "seed": 703, "tts_text": "[gently, letting the last word linger and fade] A hundred and twenty years of being there when it matters most...", "stability": 0.5, "style": 0.0, "speed": 1.0, "gain_db": -4.0}],
+      [251.3, "The next chapter starts here.", {"model": "eleven_v3", "seed": 503, "tts_text": "[with absolute conviction, deep chest voice, measured] The next chapter starts here.", "stability": 0.5, "style": 0.0, "speed": 1.0, "insert_silence": [[1.268, 0.5]], "gain_db": 0.1}]
+    ],
+    "new_music": "/Users/alexcraiu/Desktop/Claude Playground/ElevenLabs Output/K120/music/History - strings (filled).wav"
+  },
+  "today": {
+    "video": "/Users/alexcraiu/Desktop/K120 - Today - WIP 1.4.mp4",
+    "new_music": "/Users/alexcraiu/Desktop/Claude Playground/ElevenLabs Output/K120/music/Today - strings (1.4).wav",
+    "cues": [
+      [7.2, "Kenyon has never belonged to one generation."],
+      [9.8, "For a hundred and twenty years, it has been held in trust."],
+      [15.1, "Today, it is in ours."],
+      [19.1, "We hold it in trust for..."],
+      [21.1, "the families who rely on us,"],
+      [23.5, "the clients who call on us,"],
+      [26.1, "the responders who answer,"],
+      [28.5, "the authorities we work beside,"],
+      [31.1, "and for the partners who now stand with us."],
+      [35.8, "We will embrace every tool that helps us do this work better."],
+      [40.8, "The care stays human."],
+      [42.4, "The tools around it get stronger."],
+      [46.9, "A crisis produces the most sensitive information an organisation will ever hold."],
+      [52.4, "The names of those affected. The families waiting for news."],
+      [57.0, "We know we are trusted with it, and we guard that trust as closely as the people it belongs to.", {"seed": 706}],
+      [64.2, "This is the next chapter.", {"model": "eleven_v3", "seed": 205, "tts_text": "[with absolute conviction, deep chest voice, measured] THIS is the next chapter.", "stability": 0.5, "style": 0.0, "speed": 1.0, "max_pause": 0.14, "gain_db": 0.0}]
+    ]
+  }
+}
