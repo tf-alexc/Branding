@@ -13,8 +13,10 @@ Usage (import):
     pdf = fill_certificate("training", "John Smith", "12th June 2026", "Emergency Planning")
 
 Outputs never go into the user's own folders. Everything is written to a
-delivery folder (claude.ai's outputs folder, or a temporary folder elsewhere)
-so it can be shared into the chat, where the user downloads it themselves.
+delivery folder (the conversation's outputs folder, or a temporary folder where
+there is none) so it can be shared into the chat, where the user downloads it
+themselves. The result is the same on every Claude surface: the same files, the
+same names, and the same CAPTION line for the message that delivers them.
 
 Every path is resolved from this file's own location, so the skill runs the
 same on any machine or sandbox it is installed in.
@@ -25,6 +27,7 @@ as the fill-in placeholders stay set in Titillium Web Regular.
 """
 
 import argparse
+import glob
 import os
 import re
 import shutil
@@ -45,9 +48,12 @@ WORD_TEMPLATE = os.path.join(SKILL_DIR, "Certificate - Kenyon - Membership - Wor
 # the house Open Sans rule for this template only, same as the ASIP webinar skill.
 FONT_FILE  = os.path.join(SKILL_DIR, "TitilliumWeb-Regular.ttf")
 
-# claude.ai surfaces files saved here to the user in the chat.
-CHAT_OUTPUT_DIR = "/mnt/user-data/outputs"
-# Everywhere else: a temporary folder, never the user's Desktop or documents.
+# Conversation outputs folders: files saved here reach the user in the chat.
+# claude.ai uses the first (in a browser and in the desktop app's Chat); the
+# glob covers sandboxed agent sessions that mount their outputs per session.
+CHAT_OUTPUT_DIR  = "/mnt/user-data/outputs"
+CHAT_OUTPUT_GLOB = "/sessions/*/mnt/outputs"
+# Where there is no outputs folder: a temporary folder, never the user's own folders.
 TEMP_OUTPUT_DIR = os.path.join(tempfile.gettempdir(), "kenyon-certificates")
 
 PREVIEW_DPI = 150
@@ -89,15 +95,50 @@ def normalise_type(cert_type):
     return re.sub(r"[\s_-]+", " ", str(cert_type)).strip().lower()
 
 
-def delivery_dir():
+def _check_deliver_to(folder):
     """
-    The only place outputs are written. claude.ai's outputs folder when it
-    exists, since files there reach the user in the chat. Otherwise a temporary
+    --deliver-to exists for surfaces whose outputs folder the script cannot find
+    on its own. It only accepts a conversation outputs folder: named "outputs",
+    already existing, and outside the person's home folder, so it can never be
+    used to drop files on their Desktop, in Documents, or anywhere else of theirs.
+    """
+    real = os.path.realpath(folder)
+    home = os.path.realpath(os.path.expanduser("~"))
+    if os.path.basename(real) != "outputs" or not os.path.isdir(real):
+        raise ValueError(f"--deliver-to must be the conversation's existing outputs folder, not {folder!r}.")
+    if real == home or real.startswith(home + os.sep):
+        raise ValueError(f"--deliver-to {folder!r} is inside the user's own folders. "
+                         "Outputs are shared through the chat, never saved there.")
+    return real
+
+
+def delivery_dir(deliver_to=None):
+    """
+    The only place outputs are written: the conversation's outputs folder, so
+    the files reach the user in the chat. Found automatically where possible,
+    or named by --deliver-to. Where a surface has no outputs folder, a temporary
     folder, which is where the chat's file-sharing tool picks them up from.
     """
-    folder = CHAT_OUTPUT_DIR if os.path.isdir(CHAT_OUTPUT_DIR) else TEMP_OUTPUT_DIR
+    if deliver_to:
+        folder = _check_deliver_to(deliver_to)
+    elif os.path.isdir(CHAT_OUTPUT_DIR):
+        folder = CHAT_OUTPUT_DIR
+    else:
+        found = sorted(d for d in glob.glob(CHAT_OUTPUT_GLOB) if os.path.isdir(d))
+        folder = found[0] if len(found) == 1 else TEMP_OUTPUT_DIR
     os.makedirs(folder, exist_ok=True)
     return folder
+
+
+def caption(cert_type, name):
+    """The one message that goes with the files, identical on every surface."""
+    label = normalise_type(cert_type).title()
+    return (f"Kenyon {label} certificate for {name.strip()}. Check the details in the "
+            f"preview, then download the PDF.")
+
+
+WORD_CAPTION = ("Editable Word version of the Kenyon Membership certificate. Click the blue "
+                "placeholders and type over them. Needs the Titillium Web font installed.")
 
 
 def preview_path(pdf_path):
@@ -274,7 +315,8 @@ def _insert_date(page, spec, date_str, font):
         draw(x_cur, baseline_y, after, size)
 
 
-def fill_certificate(cert_type, name, date, course_or_incident=None, preview=True):
+def fill_certificate(cert_type, name, date, course_or_incident=None, preview=True,
+                     deliver_to=None):
     """
     Generate a filled Kenyon certificate PDF in the delivery folder and return its path.
 
@@ -286,6 +328,8 @@ def fill_certificate(cert_type, name, date, course_or_incident=None, preview=Tru
     course_or_incident:   Course title (training/academy training), incident name (achievement),
                           or None (acceptance/membership).
     preview:              Also save a PNG of the page next to the PDF (see preview_path()).
+    deliver_to:           The conversation's outputs folder, only when it cannot be found
+                          automatically. See delivery_dir().
     """
     key = normalise_type(cert_type)
     if key not in PAGE_INDEX:
@@ -348,7 +392,7 @@ def fill_certificate(cert_type, name, date, course_or_incident=None, preview=Tru
     safe_name = re.sub(r'[/\\:*?"<>|\x00-\x1f]', "-", name)
     safe_type = key.replace(" ", "_")
     filename  = f"Certificate - Kenyon - {safe_type} - {safe_name}.pdf"
-    output_path = _unique(os.path.join(delivery_dir(), filename))
+    output_path = _unique(os.path.join(delivery_dir(deliver_to), filename))
 
     out = fitz.open()
     out.insert_pdf(doc, from_page=page_idx, to_page=page_idx)
@@ -361,9 +405,9 @@ def fill_certificate(cert_type, name, date, course_or_incident=None, preview=Tru
     return output_path
 
 
-def word_template():
+def word_template(deliver_to=None):
     """Copy the embedded Word Membership template into the delivery folder for sharing."""
-    dest = _unique(os.path.join(delivery_dir(), os.path.basename(WORD_TEMPLATE)))
+    dest = _unique(os.path.join(delivery_dir(deliver_to), os.path.basename(WORD_TEMPLATE)))
     shutil.copyfile(WORD_TEMPLATE, dest)
     return dest
 
@@ -377,23 +421,27 @@ def main():
     parser.add_argument("--date", help='e.g. "12th June 2026". On Membership, the member-since date.')
     parser.add_argument("--course", help="Course title (Training, Academy Training).")
     parser.add_argument("--incident", help="Incident name (Achievement).")
+    parser.add_argument("--deliver-to", metavar="OUTPUTS_FOLDER",
+                        help="The conversation's outputs folder, if your environment names one "
+                             "and it is not found automatically. Nothing else is accepted.")
     parser.add_argument("--word-template", action="store_true",
                         help="Copy the editable Word Membership template for sharing, then exit.")
     args = parser.parse_args()
 
-    if args.word_template:
-        print(f"DOCX: {word_template()}")
-        return
-
-    if not (args.type and args.name and args.date):
-        parser.error("--type, --name and --date are required.")
-
     try:
-        pdf = fill_certificate(args.type, args.name, args.date, args.course or args.incident)
+        if args.word_template:
+            print(f"DOCX: {word_template(args.deliver_to)}")
+            print(f"CAPTION: {WORD_CAPTION}")
+            return
+        if not (args.type and args.name and args.date):
+            parser.error("--type, --name and --date are required.")
+        pdf = fill_certificate(args.type, args.name, args.date, args.course or args.incident,
+                               deliver_to=args.deliver_to)
     except ValueError as err:
         sys.exit(f"ERROR: {err}")
     print(f"PDF: {pdf}")
     print(f"PREVIEW: {preview_path(pdf)}")
+    print(f"CAPTION: {caption(args.type, args.name)}")
 
 
 if __name__ == "__main__":

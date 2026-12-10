@@ -6,6 +6,7 @@ description: Generate filled Kenyon certificate PDFs from the branded template. 
 # Kenyon Certificate Generator
 
 **Output rule:** every file this skill produces is shared into the chat, and the user downloads it from there. Nothing is ever saved to the user's own folders (Desktop, Documents, Downloads, the working directory).  
+**Same result everywhere:** claude.ai in a browser, and the Claude desktop app in Chat, Cowork or Code, all end the same way. The user sees the certificate preview in the conversation, the PDF is attached underneath it, and the message is the script's CAPTION line. Only the tool you use to attach files differs.  
 **Runs anywhere:** Python + PyMuPDF only. No desktop apps, and no paths tied to one person's machine.
 
 Everything the skill needs is embedded in this folder:
@@ -80,36 +81,52 @@ python3 "<skill_dir>/fill_certificate.py" \
 # add --incident "..." for Achievement
 ```
 
-It prints two paths:
+**If your environment names an outputs folder** for files you give the user (Cowork and some sandboxes do, in your instructions), add `--deliver-to "<that outputs folder>"`. The script already finds claude.ai's `/mnt/user-data/outputs/` by itself, so this is only needed when it cannot. It accepts nothing but an existing folder called `outputs` outside the user's home folder, so it cannot be used to save into their own folders. Where a surface has no outputs folder, as in the Code tab, the script uses a temporary staging folder instead, and there is no option to change that.
+
+It prints three lines:
 
 ```
 PDF: .../Certificate - Kenyon - membership - John Smith.pdf
 PREVIEW: .../Certificate - Kenyon - membership - John Smith - preview.png
+CAPTION: Kenyon Membership certificate for John Smith. Check the details in the preview, then download the PDF.
 ```
 
-The script chooses where to write, and there is no option to change it. It uses claude.ai's outputs folder (`/mnt/user-data/outputs/`) when that exists, and otherwise a temporary folder. Either way the file is only a staging copy for sharing into the chat. A second certificate with the same name gets ` (2)` added, so nothing the user has not downloaded yet is overwritten.
+A second certificate with the same name gets ` (2)` added, so nothing the user has not downloaded yet is overwritten.
 
 **If the script stops with `ERROR:`,** tell the user what it says and fix the input, do not work around it:
 
 - *characters the certificate font cannot print*: the name (or course/incident) uses an alphabet Titillium Web does not cover, such as Greek, Cyrillic, Arabic or Chinese. Ask the user for a Latin-alphabet spelling. Never swap in another font, which would break the brand.
 - *needs the course / incident field*, *name is empty*, *date is empty*: ask for the missing detail.
+- *--deliver-to must be the conversation's outputs folder* / *inside the user's own folders*: you passed the wrong folder. Rerun without `--deliver-to`, or with the outputs folder your environment names.
 - *PyMuPDF is not installed*: run `pip install pymupdf` (add `--break-system-packages` if pip refuses), then rerun.
 
 ---
 
-## Step 4: Show the certificate in the chat, before anything else
+## Step 4: Deliver in the chat, the same way on every surface
 
 The user must see the finished certificate inside the conversation and download it from there. A path on disk is not delivery: the person may be in a sandbox, on a different machine, or in a browser, where that path means nothing to them.
 
-1. **Check it yourself first.** Open the PREVIEW PNG with your file-reading tool and confirm the name, date and course/incident are correct and nothing else on the page has moved. Viewing a file this way shows it to you only, not to the user, so it does not count as delivery.
-2. **Share both files with the user**, using whichever file-sharing tool this environment gives you:
-   - Claude Code desktop app: `SendUserFile`. PNG preview with `display: "render"` so it appears inline, PDF with `display: "attach"` so it can be downloaded.
-   - claude.ai: present both files from `/mnt/user-data/outputs/` with the file-presenting tool (e.g. `present_files`).
-   - Anywhere else: use the tool that attaches or presents files to the user.
+Whether this is claude.ai in a browser, or the desktop app in Chat, Cowork or Code, the user ends up with exactly this:
 
-   Always send the PNG as well as the PDF. Some chats cannot preview a PDF inline, but every chat can show an image.
-3. **Tell the user to download the PDF from the chat.** Do not mention where the staging copy sits, and never copy, move, or open the file into the user's own folders, Preview, or any other app. If they ask for it in a folder, point them to the download in the chat.
-4. **No file-sharing tool at all** (e.g. a plain terminal session)? Say plainly that this environment cannot put files in the chat, give the staging path so they can retrieve it, and never claim the certificate is showing in the chat when it is not.
+1. the **preview image**, visible in the conversation
+2. the **PDF**, attached underneath it, ready to download
+3. the **CAPTION line** from the script as your message, word for word, and nothing else about files or folders
+
+Do it in this order:
+
+1. **Check it yourself first.** Open the PREVIEW PNG with your file-reading tool and confirm the name, date and course/incident are correct and nothing else on the page has moved. Viewing a file this way shows it to you only, not to the user, so it does not count as delivery.
+2. **Attach the preview, then the PDF,** with whichever tool you have that puts files into the conversation. Choose by which tool is available to you, not by which app you think you are in:
+
+   | If you have | Do this |
+   |---|---|
+   | `SendUserFile` | Send the PNG with `display: "render"`, then the PDF with `display: "attach"`. Put the CAPTION in the caption. |
+   | `present_files` (or another file-presenting tool) | Present the PNG, then the PDF, from the folder the script wrote to. |
+   | Only an outputs folder, no tool | The files are already there and appear in the chat. Reply with the CAPTION. |
+
+   Always include the PNG. Some chats cannot preview a PDF inline, but every chat can show an image.
+3. **Reply with the CAPTION line.** Do not mention where the files are stored, and never copy, move, or open them into the user's own folders, Preview, or any other app. If they ask for it in a folder, point them to the download in the chat.
+
+**No way to put files in the chat at all** (a plain terminal session, which is neither the browser nor the desktop app)? Say plainly that this environment cannot attach files, give the staging path so they can retrieve it, and never claim the certificate is showing when it is not.
 
 ---
 
@@ -119,10 +136,10 @@ When the user asks for an editable Word version of the Membership certificate:
 
 ```bash
 python3 "<skill_dir>/fill_certificate.py" --word-template
-# prints: DOCX: .../Certificate - Kenyon - Membership - Word Template.docx
+# add --deliver-to "<outputs folder>" under the same rule as Step 3
 ```
 
-Share that DOCX through the chat exactly as in Step 4 (attach it; there is no preview PNG for this one). Tell them to click the blue placeholders and type over them, and that Titillium Web must be installed on the computer that opens it. Only Membership has a Word version so far. For any other type, say so and offer the PDF.
+It prints `DOCX:` and `CAPTION:` lines. Deliver it as in Step 4: attach the DOCX (there is no preview image for this one) and reply with its CAPTION. Only Membership has a Word version so far. For any other type, say so and offer the PDF.
 
 ---
 
