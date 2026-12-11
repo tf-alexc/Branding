@@ -43,8 +43,8 @@ section.dark { background: #062955; color: #FFFFFF; }
 .col { flex: 1; display: flex; flex-direction: column; gap: 28px; }
 .text60 { width: 1080px; display: flex; flex-direction: column; gap: 28px; }
 
-/* 60/40 image: right of the slide, chevron cut over a thin Sapphire line, stopping 84px above the bottom edge */
-.photo-right { position: absolute; left: 1215px; top: 0; width: 705px; height: 996px; object-fit: cover; }
+/* 60/40 image: right of the slide, full height, behind a chevron cut with a thin Sapphire line running from x 1578 at the top to x 1215 at the bottom */
+.photo-right { position: absolute; left: 1215px; top: 0; width: 705px; height: 1080px; object-fit: cover; }
 .cut { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 
 /* Panels and cards */

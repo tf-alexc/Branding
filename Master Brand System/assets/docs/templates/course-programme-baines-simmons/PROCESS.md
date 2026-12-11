@@ -8,7 +8,13 @@ The fixed slide template for every Baines Simmons training course presentation. 
 - **Companion workbook:** the [Baines Simmons Workbook](https://claude.ai/artifact/Mei4fzhvyjG9ckuMexeh4C) template, A4, built from the same brand rules. Its pages are `templates/workbook-baines-simmons/` in the Master Brand System and its instructions are `assets/docs/templates/workbook-baines-simmons/PROCESS.md`.
 - **Build order: slides first, then the workbook.** The course presentation is written first and the workbook is built from it, so the learning outcomes, module names and slide titles are written once, to fit the slides, and the workbook copies them. See "Build order" below.
 
-## What changed in this update (10 December 2026)
+## What changed on 11 December 2026
+
+1. **Photos and chevron cuts run the full height of the slide.** On the 60/40 slides (outcomes, content-image, case-study) the photo is 705 × 1080px and the cut runs from x 1578 at the top to x 1215 at the bottom edge. They no longer stop 84px above the bottom edge. The logo stays top right.
+2. **Case study photo** is enlarged to `top: -154px; height: 1234px` so it reaches the bottom edge with the same crop at the top.
+
+## What changed in the 10 December 2026 update
+
 
 1. **15 slides, down from 20,** to match the standard. Removed: comparison, table, video, knowledge check and facilitator guide slides. Dense tables go in the workbook; a video or knowledge check uses the bullets layout with the matching course icon.
 2. **Sample copy is word for word from the standard** wherever the standard shows it, because this is the master template.
@@ -104,7 +110,7 @@ That one line is enough. Do not ask about theme, density, colours or layout: tho
 
 - **White content slides:** background #FFFFFF, padding `72px 96px 72px 96px` (full width, no sidebar), a flex column with a 36px gap, `overflow: hidden`. Content can run down to y 1008.
 - **Title (`.title`):** 18px padding below the text, then a 4px Sapphire #1E5BB5 bottom border, the full width of the text area (1080px on 60/40 slides). The pill sits 28px above it.
-- **60/40 slides:** text column (`.text60`) 1080px wide. Photo (`.photo-right`) at left 1215px, 705 × 996px, so it stops 84px above the bottom edge. A chevron cut runs from x 1578 at the top to x 1215 at the bottom, with a 23px Sapphire line along it (the `.cut` SVG in the template slides).
+- **60/40 slides:** text column (`.text60`) 1080px wide. Photo (`.photo-right`) at left 1215px, 705 × 1080px, the full height of the slide. A chevron cut runs from x 1578 at the top to x 1215 at the bottom edge, full height, with a 23px Sapphire line along it (the `.cut` SVG in the template slides).
 - **Dark slides:** padding 0. Contents are pinned 96px from the left edge.
   - Cover and feedback: photo in the right 40%, full height, behind an angled cut with a Sapphire line.
   - Section and questions: a Sapphire angled panel on the right.
@@ -126,7 +132,7 @@ That one line is enough. Do not ask about theme, density, colours or layout: tho
 | programme, bullets, diagram, status, activity, summary | White | Midnight |
 | outcomes | Dark shirt in the photo, crop `object-position: 70% 50%` | White |
 | content-image (SMARRT MAP) | Light map photo | Midnight |
-| case-study | Dark flight deck panel; photo enlarged to `top: -154px; height: 1150px` so the bright window strip runs off the top | White |
+| case-study | Dark flight deck panel; photo enlarged to `top: -154px; height: 1234px` so the bright window strip runs off the top | White |
 | section, questions | Sapphire panel | White |
 | statement | Bright clouds in the photo | Midnight |
 | feedback | Light map photo | Midnight |
